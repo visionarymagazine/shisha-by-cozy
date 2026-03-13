@@ -93,13 +93,9 @@ const CartModal: React.FC = () => {
             initial="hidden"
             animate="visible"
             exit="hidden"
+            className="cart-modal"
             style={{
               position: 'fixed',
-              top: '1rem',
-              right: '1rem',
-              bottom: '1rem',
-              width: 'calc(100% - 2rem)',
-              maxWidth: '500px',
               backgroundColor: 'rgba(255, 255, 255, 0.85)',
               backdropFilter: 'blur(50px) saturate(200%)',
               border: '1px solid rgba(255, 255, 255, 0.4)',
@@ -111,8 +107,50 @@ const CartModal: React.FC = () => {
               overflow: 'hidden'
             }}
           >
+            <style>{`
+              .cart-modal {
+                top: 0.5rem;
+                right: 0.5rem;
+                bottom: 0.5rem;
+                width: calc(100% - 1rem);
+                max-width: 500px;
+              }
+              .cart-content {
+                padding: 0 1.5rem;
+              }
+              .cart-header {
+                padding: 1.5rem;
+              }
+              .cart-footer {
+                padding: 1.5rem;
+              }
+              .rdp {
+                margin: 0;
+                --rdp-cell-size: 40px;
+              }
+              @media (min-width: 768px) {
+                .cart-modal {
+                  top: 1rem;
+                  right: 1rem;
+                  bottom: 1rem;
+                  width: calc(100% - 2rem);
+                }
+                .cart-content {
+                  padding: 0 2rem;
+                }
+                .cart-header {
+                  padding: 2rem;
+                }
+                .cart-footer {
+                  padding: 2rem;
+                }
+                .rdp {
+                  --rdp-cell-size: 45px;
+                }
+              }
+            `}</style>
             {/* Header */}
-            <div style={{ padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="cart-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   {step !== 'bag' && !isProcessing && (
                     <button onClick={handleBack} style={{ background: 'none', border: 'none', cursor: 'pointer', opacity: 0.5, display: 'flex' }}>
@@ -120,7 +158,7 @@ const CartModal: React.FC = () => {
                     </button>
                   )}
                   <div>
-                    <h2 style={{ fontSize: '1.8rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
                       {step === 'bag' ? 'Bag' : step === 'details' ? 'Booking' : 'Checkout'}
                     </h2>
                   </div>
@@ -134,7 +172,7 @@ const CartModal: React.FC = () => {
             </div>
 
             {/* Content Container */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '0 2rem' }}>
+            <div className="cart-content" style={{ flex: 1, overflowY: 'auto' }}>
               <AnimatePresence mode="wait">
                 {step === 'bag' && (
                   <motion.div 
@@ -332,7 +370,7 @@ const CartModal: React.FC = () => {
             </div>
 
             {/* Footer */}
-            <div style={{ padding: '2rem', background: 'rgba(255,255,255,0.6)', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+            <div className="cart-footer" style={{ background: 'rgba(255,255,255,0.6)', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
                {step === 'bag' && (
                  <button 
                   onClick={handleNext}

@@ -7,9 +7,41 @@ const SpecialsCards: React.FC = () => {
   const { addToCart } = useCart();
 
   return (
-    <section id="specials" style={{ padding: '8rem 0', backgroundColor: 'var(--color-bg-light)' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-        <h2 style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)', fontWeight: 600, marginBottom: '4rem', color: '#1d1d1f', letterSpacing: '-0.03em' }}>
+    <section id="specials" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+      <style>{`
+        #specials {
+          padding: 4rem 0;
+        }
+        .specials-banner {
+          padding: 2.5rem !important;
+          min-height: auto !important;
+        }
+        .specials-content {
+          flex: 1 1 100% !important;
+        }
+        .specials-visual {
+          flex: 1 1 100% !important;
+          margin-top: 3rem;
+        }
+        @media (min-width: 768px) {
+          #specials {
+            padding: 8rem 0;
+          }
+          .specials-banner {
+            padding: 4rem !important;
+            min-height: 500px !important;
+          }
+          .specials-content {
+            flex: 1 1 500px !important;
+          }
+          .specials-visual {
+            flex: 1 1 300px !important;
+            margin-top: 0;
+          }
+        }
+      `}</style>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+        <h2 style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)', fontWeight: 600, marginBottom: '3rem', color: '#1d1d1f', letterSpacing: '-0.03em' }}>
           Express Shisha.
         </h2>
         
@@ -18,16 +50,15 @@ const SpecialsCards: React.FC = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="specials-banner"
           style={{
             width: '100%',
-            minHeight: '500px',
             borderRadius: '40px',
             background: 'linear-gradient(135deg, #1d1d1f 0%, #434343 100%)',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            padding: '4rem',
             color: '#fff',
             position: 'relative',
             overflow: 'hidden',
@@ -52,27 +83,27 @@ const SpecialsCards: React.FC = () => {
             <Sparkles size={600} color="#fff" />
           </motion.div>
 
-          <div style={{ flex: '1 1 500px', zIndex: 1, position: 'relative' }}>
+          <div className="specials-content" style={{ zIndex: 1, position: 'relative' }}>
               <motion.div 
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                style={{ marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'center' }}
+                style={{ marginBottom: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'center' }}
               >
-                 <div style={{ background: '#32d74b', padding: '0.5rem 1rem', borderRadius: '50px', fontSize: '0.8rem', fontWeight: 700 }}>LIVE NOW</div>
-                 <Zap size={32} color="#ffe66d" fill="#ffe66d" />
+                 <div style={{ background: '#32d74b', padding: '0.4rem 0.8rem', borderRadius: '50px', fontSize: '0.75rem', fontWeight: 700 }}>LIVE NOW</div>
+                 <Zap size={28} color="#ffe66d" fill="#ffe66d" />
               </motion.div>
 
-              <h3 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 600, marginBottom: '2rem', lineHeight: 1, letterSpacing: '-0.04em' }}>
+              <h3 style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', fontWeight: 600, marginBottom: '1.5rem', lineHeight: 1, letterSpacing: '-0.04em' }}>
                  The Express.<br />
                  <span style={{ color: '#86868b' }}>Immediate Bliss.</span>
               </h3>
               
-              <p style={{ fontSize: 'clamp(1.2rem, 2vw, 1.5rem)', color: '#d2d2d7', marginBottom: '3rem', maxWidth: '500px', fontWeight: 400 }}>
+              <p style={{ fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', color: '#d2d2d7', marginBottom: '2.5rem', maxWidth: '500px', fontWeight: 400 }}>
                  Skip the wait. Our master mixers are ready to serve your premium pot the instant you hit the button.
               </p>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
-                 <div style={{ fontSize: '3rem', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+                 <div style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 600 }}>
                     Kshs 1,800/=
                  </div>
                  <motion.button
@@ -87,12 +118,12 @@ const SpecialsCards: React.FC = () => {
                      type: 'express'
                    })}
                    style={{
-                     padding: '1.2rem 3rem',
+                     padding: '1rem 2.5rem',
                      borderRadius: '50px',
                      backgroundColor: 'transparent',
                      border: '2px solid #fff',
                      color: '#fff',
-                     fontSize: '1.2rem',
+                     fontSize: '1.1rem',
                      fontWeight: 600,
                      cursor: 'pointer',
                      transition: 'all 0.3s'
@@ -103,7 +134,7 @@ const SpecialsCards: React.FC = () => {
               </div>
           </div>
 
-          <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center', zIndex: 1 }}>
+          <div className="specials-visual" style={{ display: 'flex', justifyContent: 'center', zIndex: 1 }}>
              <motion.div
                animate={{ 
                  y: [0, -20, 0],
@@ -111,10 +142,10 @@ const SpecialsCards: React.FC = () => {
                }}
                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                style={{
-                 width: '240px',
-                 height: '400px',
+                 width: '200px',
+                 height: '340px',
                  background: 'linear-gradient(180deg, #fff 0%, #d2d2d7 100%)',
-                 borderRadius: '60px',
+                 borderRadius: '50px',
                  boxShadow: '0 50px 100px rgba(0,0,0,0.5)',
                  position: 'relative',
                  display: 'flex',
@@ -124,12 +155,12 @@ const SpecialsCards: React.FC = () => {
                  overflow: 'hidden'
                }}
              >
-                <div style={{ position: 'absolute', top: '10%', fontSize: '4rem' }}>⭐</div>
+                <div style={{ position: 'absolute', top: '10%', fontSize: '3rem' }}>⭐</div>
                 <div style={{ textAlign: 'center' }}>
-                   <p style={{ color: '#000', fontWeight: 800, fontSize: '1.5rem', marginBottom: '0.5rem' }}>EXPRESS</p>
-                   <p style={{ color: '#86868b', fontWeight: 500 }}>READY IN 60s</p>
+                   <p style={{ color: '#000', fontWeight: 800, fontSize: '1.3rem', marginBottom: '0.4rem' }}>EXPRESS</p>
+                   <p style={{ color: '#86868b', fontWeight: 500, fontSize: '0.9rem' }}>READY IN 60s</p>
                 </div>
-                <div style={{ position: 'absolute', bottom: '10%', fontSize: '4rem' }}>💨</div>
+                <div style={{ position: 'absolute', bottom: '10%', fontSize: '3rem' }}>💨</div>
                 <div style={{ 
                   position: 'absolute', 
                   top: 0, 

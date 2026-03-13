@@ -93,13 +93,39 @@ const ProductCards: React.FC = () => {
   };
 
   return (
-    <section id="products" style={{ padding: '8rem 2rem', backgroundColor: 'var(--color-bg-light)' }}>
+    <section id="products" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+      <style>{`
+        #products {
+          padding: 4rem 1.5rem;
+        }
+        .products-grid {
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1.5rem;
+        }
+        .product-card {
+          height: 480px;
+          padding: 2rem;
+        }
+        @media (min-width: 768px) {
+          #products {
+            padding: 8rem 2rem;
+          }
+          .products-grid {
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+          }
+          .product-card {
+            height: 550px;
+            padding: 3rem;
+          }
+        }
+      `}</style>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <h2 style={{ 
-          fontSize: 'clamp(2.5rem, 6vw, 4rem)', 
+          fontSize: 'clamp(2.2rem, 6vw, 4rem)', 
           fontWeight: 600, 
           letterSpacing: '-0.02em', 
-          marginBottom: '4rem',
+          marginBottom: '3rem',
           color: 'var(--color-text-dark)'
         }}>
           Get to know Shisha.
@@ -110,10 +136,9 @@ const ProductCards: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
+          className="products-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
-            gap: '2rem',
             width: '100%'
           }}
         >
@@ -122,10 +147,9 @@ const ProductCards: React.FC = () => {
               key={product.id}
               variants={cardVariants}
               whileHover={{ scale: 1.02 }}
+              className="product-card"
               style={{
                 borderRadius: '32px',
-                height: '550px',
-                padding: '3rem',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',

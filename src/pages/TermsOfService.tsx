@@ -13,7 +13,17 @@ const TermsOfService: React.FC = () => {
   return (
     <div style={{ backgroundColor: 'var(--color-bg-light)', minHeight: '100vh' }}>
       <Navbar />
-      <main style={{ padding: '12rem 2rem 8rem' }}>
+      <main className="terms-main" style={{ backgroundColor: 'var(--color-bg-light)' }}>
+        <style>{`
+          .terms-main {
+            padding: 8rem 1.5rem 4rem;
+          }
+          @media (min-width: 768px) {
+            .terms-main {
+              padding: 12rem 2rem 8rem;
+            }
+          }
+        `}</style>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <Link 
             to="/" 

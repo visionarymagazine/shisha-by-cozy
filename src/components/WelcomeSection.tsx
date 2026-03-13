@@ -32,12 +32,40 @@ const WelcomeSection: React.FC = () => {
         justifyContent: 'center', 
         alignItems: 'center', 
         position: 'relative',
-        padding: '10rem 2rem',
         backgroundColor: 'var(--color-bg-light)',
         zIndex: 1
       }}
     >
+      <style>{`
+        #about {
+          padding: 6rem 1.5rem;
+        }
+        .about-capsule {
+          padding: 4rem 2rem;
+        }
+        .stats-container {
+          gap: 3rem;
+        }
+        .stat-value {
+          font-size: 3rem;
+        }
+        @media (min-width: 768px) {
+          #about {
+            padding: 10rem 2rem;
+          }
+          .about-capsule {
+            padding: 10rem 4rem;
+          }
+          .stats-container {
+            gap: 6rem;
+          }
+          .stat-value {
+            font-size: 4.5rem;
+          }
+        }
+      `}</style>
       <motion.div
+        className="about-capsule"
         style={{
           width: '100%',
           maxWidth: '1200px',
@@ -46,7 +74,6 @@ const WelcomeSection: React.FC = () => {
           backgroundColor: 'rgba(255, 255, 255, 0.6)',
           backdropFilter: 'blur(40px)',
           border: '1px solid rgba(255, 255, 255, 0.4)',
-          padding: '10rem 4rem',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -66,9 +93,9 @@ const WelcomeSection: React.FC = () => {
               color: 'var(--color-accent-oak)',
               fontWeight: 600,
               letterSpacing: '0.2em',
-              fontSize: '0.9rem',
+              fontSize: '0.85rem',
               textTransform: 'uppercase',
-              marginBottom: '2rem'
+              marginBottom: '1.5rem'
             }}
           >
             Sophistication Redefined
@@ -77,10 +104,10 @@ const WelcomeSection: React.FC = () => {
           <motion.h2 
             variants={itemVariants} 
             style={{ 
-              fontSize: 'clamp(3rem, 8vw, 6.5rem)', 
+              fontSize: 'clamp(2.5rem, 8vw, 6.5rem)', 
               fontWeight: 600,
               letterSpacing: '-0.05em',
-              marginBottom: '2.5rem',
+              marginBottom: '2rem',
               color: 'var(--color-text-dark)',
               lineHeight: 0.95
             }}
@@ -92,10 +119,10 @@ const WelcomeSection: React.FC = () => {
           <motion.div
             variants={itemVariants}
             style={{
-              width: '80px',
+              width: '60px',
               height: '1px',
               background: 'var(--color-text-dark)',
-              margin: '0 auto 3rem',
+              margin: '0 auto 2.5rem',
               opacity: 0.2
             }}
           />
@@ -103,9 +130,9 @@ const WelcomeSection: React.FC = () => {
           <motion.p 
             variants={itemVariants} 
             style={{ 
-              fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', 
+              fontSize: 'clamp(1.1rem, 3vw, 1.8rem)', 
               maxWidth: '800px', 
-              margin: '0 auto 5rem', 
+              margin: '0 auto 4rem', 
               color: 'var(--color-text-secondary)',
               fontWeight: 400,
               lineHeight: 1.4,
@@ -119,21 +146,21 @@ const WelcomeSection: React.FC = () => {
           
           <motion.div 
             variants={itemVariants} 
+            className="stats-container"
             style={{ 
               display: 'flex', 
-              gap: '6rem', 
               justifyContent: 'center', 
               flexWrap: 'wrap',
-              marginTop: '2rem'
+              marginTop: '1.5rem'
             }}
           >
             <div style={{ textAlign: 'center' }}>
-              <h3 style={{ fontSize: '4.5rem', fontWeight: 600, color: 'var(--color-text-dark)', letterSpacing: '-0.04em' }}>100%</h3>
-              <p style={{ color: 'var(--color-text-secondary)', fontWeight: 500, fontSize: '1rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Honesty</p>
+              <h3 className="stat-value" style={{ fontWeight: 600, color: 'var(--color-text-dark)', letterSpacing: '-0.04em' }}>100%</h3>
+              <p style={{ color: 'var(--color-text-secondary)', fontWeight: 500, fontSize: '0.9rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Honesty</p>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <h3 style={{ fontSize: '4.5rem', fontWeight: 600, color: 'var(--color-text-dark)', letterSpacing: '-0.04em' }}>Elite</h3>
-              <p style={{ color: 'var(--color-text-secondary)', fontWeight: 500, fontSize: '1rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Craft</p>
+              <h3 className="stat-value" style={{ fontWeight: 600, color: 'var(--color-text-dark)', letterSpacing: '-0.04em' }}>Elite</h3>
+              <p style={{ color: 'var(--color-text-secondary)', fontWeight: 500, fontSize: '0.9rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Craft</p>
             </div>
           </motion.div>
         </motion.div>

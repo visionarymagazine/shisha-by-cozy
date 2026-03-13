@@ -123,19 +123,29 @@ const Hero: React.FC = () => {
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
+        className="scroll-indicator"
         style={{
           position: 'absolute',
-          bottom: '10vh',
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 2,
           color: '#fff',
-          fontSize: '0.8rem',
+          fontSize: '0.7rem',
           opacity: 0.6,
           textAlign: 'center'
         }}
       >
-        <div style={{ width: '1px', height: '60px', background: 'rgba(255,255,255,0.3)', margin: '0 auto 1rem' }} />
+        <style>{`
+          .scroll-indicator {
+            bottom: 5vh;
+          }
+          @media (min-width: 768px) {
+            .scroll-indicator {
+              bottom: 10vh;
+            }
+          }
+        `}</style>
+        <div style={{ width: '1px', height: 'clamp(30px, 8vh, 60px)', background: 'rgba(255,255,255,0.3)', margin: '0 auto 1rem' }} />
         SCROLL
       </motion.div>
     </section>

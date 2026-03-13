@@ -277,6 +277,7 @@ const Carousel: React.FC<{ title: string; items: CardProps[] }> = ({ title, item
           <motion.div
             key={index}
             whileHover={{ y: -10 }}
+            className="carousel-card"
             onClick={() => addToCart({
               productId: `flavor-${index}`,
               name: item.title,
@@ -287,8 +288,6 @@ const Carousel: React.FC<{ title: string; items: CardProps[] }> = ({ title, item
             })}
             style={{
               flex: '0 0 auto',
-              width: 'clamp(300px, 80vw, 420px)',
-              height: 'clamp(550px, 75vh, 700px)',
               borderRadius: '40px',
               position: 'relative',
               overflow: 'hidden',
@@ -298,10 +297,35 @@ const Carousel: React.FC<{ title: string; items: CardProps[] }> = ({ title, item
               cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '3rem'
+              justifyContent: 'space-between'
             }}
           >
+            <style>{`
+              .carousel-card {
+                width: 280px;
+                height: 500px;
+                padding: 2rem;
+              }
+              .carousel-card h3 {
+                font-size: 2.2rem !important;
+              }
+              .carousel-card-bg-text {
+                font-size: 15rem !important;
+              }
+              @media (min-width: 768px) {
+                .carousel-card {
+                  width: clamp(300px, 80vw, 420px);
+                  height: clamp(550px, 75vh, 700px);
+                  padding: 3rem;
+                }
+                .carousel-card h3 {
+                  font-size: 2.8rem !important;
+                }
+                .carousel-card-bg-text {
+                  font-size: 20rem !important;
+                }
+              }
+            `}</style>
             {/* Background Image & Immersive Overlay */}
             <div style={{
               position: 'absolute',
@@ -419,19 +443,21 @@ const Carousel: React.FC<{ title: string; items: CardProps[] }> = ({ title, item
             </div>
 
             {/* Graphical Text Overlay - Huge Initial Letter */}
-            <div style={{
-              position: 'absolute',
-              bottom: '-5%',
-              right: '-5%',
-              fontSize: '20rem',
-              fontWeight: 900,
-              opacity: 0.12,
-              pointerEvents: 'none',
-              transform: 'rotate(-10deg)',
-              color: 'var(--color-accent-oak)', // Muted Oak for the background graphic
-              userSelect: 'none',
-              zIndex: 1
-            }}>
+            <div 
+              className="carousel-card-bg-text"
+              style={{
+                position: 'absolute',
+                bottom: '-5%',
+                right: '-5%',
+                fontWeight: 900,
+                opacity: 0.12,
+                pointerEvents: 'none',
+                transform: 'rotate(-10deg)',
+                color: 'var(--color-accent-oak)', // Muted Oak for the background graphic
+                userSelect: 'none',
+                zIndex: 1
+              }}
+            >
               {item.title.charAt(0)}
             </div>
           </motion.div>

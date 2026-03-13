@@ -30,7 +30,6 @@ const CustomerCare: React.FC = () => {
       style={{ 
         backgroundColor: '#1D1D1F', 
         color: '#fff', 
-        padding: '8rem 2rem',
         minHeight: '100vh',
         display: 'flex',
         justifyContent: 'center',
@@ -39,7 +38,31 @@ const CustomerCare: React.FC = () => {
         position: 'relative'
       }}
     >
-      <div style={{ maxWidth: '1100px', width: '100%', display: 'flex', flexDirection: 'column', gap: '5rem', zIndex: 1 }}>
+      <style>{`
+        #contact {
+          padding: 5rem 1.5rem;
+        }
+        .contact-container {
+          gap: 3rem !important;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr !important;
+          gap: 3rem !important;
+        }
+        @media (min-width: 768px) {
+          #contact {
+            padding: 8rem 2rem;
+          }
+          .contact-container {
+            gap: 5rem !important;
+          }
+          .contact-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+            gap: 4rem !important;
+          }
+        }
+      `}</style>
+      <div className="contact-container" style={{ maxWidth: '1100px', width: '100%', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,16 +70,16 @@ const CustomerCare: React.FC = () => {
           transition={{ duration: 0.8 }}
           style={{ textAlign: 'left' }}
         >
-          <p style={{ color: 'var(--color-accent-oak)', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+          <p style={{ color: 'var(--color-accent-oak)', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '1.2rem', fontSize: '0.85rem' }}>
             Personal Concierge
           </p>
-          <h2 style={{ fontSize: 'clamp(3rem, 7vw, 6rem)', fontWeight: 600, letterSpacing: '-0.05em', marginBottom: '1.5rem', color: '#fff', lineHeight: 1 }}>
+          <h2 style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', fontWeight: 600, letterSpacing: '-0.05em', marginBottom: '1.2rem', color: '#fff', lineHeight: 1 }}>
             How can we <br />
             assist you?
           </h2>
         </motion.div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '4rem' }}>
+        <div className="contact-grid" style={{ display: 'grid' }}>
           
           {/* Form */}
           <motion.div
